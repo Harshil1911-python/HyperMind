@@ -24,11 +24,12 @@
         <button class="nav-item" data-view="agents">Agents</button>
         <button class="nav-item" data-view="memories">Memories</button>
         <button class="nav-item" data-view="context">Sessions</button>
+        <button class="nav-item" data-view="connections">Connections</button>
         <button class="nav-item" data-view="mcp">MCP</button>
       </nav>
       <div class="sidebar-foot">
         <button id="btn-logout" class="btn btn-ghost btn-block">Sign out</button>
-        <div class="foot-meta">v1.0 · MCP ready</div>
+        <div class="foot-meta">v1.2 · MCP ready</div>
       </div>
     </aside>
     <main class="main">
@@ -134,6 +135,40 @@
         <section class="block">
           <header class="block-head"><h2>Active sessions</h2></header>
           <div id="sessions-list" class="session-feed"></div>
+        </section>
+      </section>
+
+      <section id="view-connections" class="view">
+        <section class="block">
+          <header class="block-head"><h2>Create connection token</h2></header>
+          <form id="form-token" class="form-inline">
+            <input type="text" id="token-name" placeholder="Label (e.g. Claude work)" required />
+            <select id="token-provider">
+              <option value="claude">Claude</option>
+              <option value="cursor">Cursor</option>
+              <option value="chatgpt">ChatGPT</option>
+              <option value="grok">Grok</option>
+              <option value="gemini">Gemini</option>
+              <option value="custom">Custom</option>
+            </select>
+            <button type="submit" class="btn btn-solid">Generate token</button>
+          </form>
+          <div id="token-secret-box" class="lede" style="display:none;padding:12px 20px 16px">
+            <strong>Copy this token now</strong> — it won’t be shown again.<br/>
+            <code id="token-secret" style="display:block;margin-top:8px;word-break:break-all;color:var(--cyan)"></code>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost" id="btn-copy-token">Copy token</button>
+              <button type="button" class="btn btn-ghost" id="btn-copy-mcp">Copy MCP URL</button>
+            </div>
+          </div>
+        </section>
+        <section class="block">
+          <header class="block-head"><h2>Active tokens</h2></header>
+          <div id="tokens-list" class="list"></div>
+        </section>
+        <section class="block">
+          <header class="block-head"><h2>How to connect each AI</h2></header>
+          <div id="guides-list" class="list"></div>
         </section>
       </section>
 
