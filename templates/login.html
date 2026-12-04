@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — HyperMind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-shell">
+    <div class="auth-panel">
+      <div class="auth-brand">
+        <div class="auth-mark">HM</div>
+        <div>
+          <div class="auth-title">HyperMind</div>
+          <div class="auth-sub">Shared memory for connected AIs</div>
+        </div>
+      </div>
+      <form id="login-form" class="auth-form" autocomplete="on">
+        <label class="field">
+          <span>Username</span>
+          <input type="text" id="username" name="username" required placeholder="admin" autofocus />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="password" name="password" required placeholder="••••••••" />
+        </label>
+        <p id="login-error" class="auth-error" hidden></p>
+        <button type="submit" class="btn btn-solid" id="login-btn" style="width:100%;padding:12px">Sign in</button>
+      </form>
+      <p class="auth-hint">
+        Dashboard access only. MCP clients connect at <code>/mcp</code> with the API token.
+      </p>
+    </div>
+    <div class="auth-aside">
+      <h1>One ledger.<br/>Every AI.</h1>
+      <p>
+        Connect Claude, Cursor, ChatGPT and others to the same HyperMind endpoint.
+        What one agent remembers, the rest can recall.
+      </p>
+      <ul class="auth-points">
+        <li>MCP Streamable HTTP at <code>/mcp</code></li>
+        <li>Shared remember / recall tools</li>
+        <li>Context sessions across agents</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('login-error');
+      const btn = document.getElementById('login-btn');
+      err.hidden = true;
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          err.textContent = data.error || 'Invalid credentials';
+          err.hidden = false;
+          btn.disabled = false;
+          btn.textContent = 'Sign in';
+          return;
+        }
+        window.location.href = '/app';
+      } catch (ex) {
+        err.textContent = 'Network error. Try again.';
+        err.hidden = false;
+        btn.disabled = false;
+        btn.textContent = 'Sign in';
+      }
+    });
+  </script>
+</body>
+</html>
