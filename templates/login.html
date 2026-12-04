@@ -40,7 +40,7 @@
       <a href="/auth/google" class="btn btn-ghost" style="width:100%;padding:12px;text-decoration:none">Continue with Google</a>
       {% endif %}
       <p class="auth-hint">
-        Dashboard access only. MCP clients connect at <code>/mcp</code> with a Bearer token from the Connections tab.
+        Dashboard access only. MCP clients connect at <code>/mcp</code> with OAuth or a Bearer token from Connections.
       </p>
     </div>
     <div class="auth-aside">
@@ -51,8 +51,8 @@
       </p>
       <ul class="auth-points">
         <li>MCP Streamable HTTP at <code>/mcp</code></li>
+        <li>OAuth2 for Claude connectors</li>
         <li>Shared remember / recall tools</li>
-        <li>Context sessions across agents</li>
       </ul>
     </div>
   </div>
@@ -82,7 +82,7 @@
           btn.textContent = 'Sign in';
           return;
         }
-        window.location.href = '/app';
+        window.location.href = data.redirect || '/app';
       } catch (ex) {
         err.textContent = 'Network error. Try again.';
         err.hidden = false;

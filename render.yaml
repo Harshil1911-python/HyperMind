@@ -16,6 +16,8 @@ services:
       - key: DASHBOARD_USER
         value: admin
       - key: DASHBOARD_PASS
-        generateValue: true
+        value: hypermind
       - key: SECRET_KEY
         generateValue: true
+      - key: PUBLIC_BASE_URL
+        sync: false
