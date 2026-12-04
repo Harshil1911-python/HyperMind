@@ -31,8 +31,16 @@
         <p id="login-error" class="auth-error" hidden></p>
         <button type="submit" class="btn btn-solid" id="login-btn" style="width:100%;padding:12px">Sign in</button>
       </form>
+      {% if google_oauth %}
+      <div style="display:flex;align-items:center;gap:12px;margin:4px 0">
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+        <span style="font-size:12px;color:var(--text-dim)">or</span>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+      </div>
+      <a href="/auth/google" class="btn btn-ghost" style="width:100%;padding:12px;text-decoration:none">Continue with Google</a>
+      {% endif %}
       <p class="auth-hint">
-        Dashboard access only. MCP clients connect at <code>/mcp</code> with the API token.
+        Dashboard access only. MCP clients connect at <code>/mcp</code> with a Bearer token from the Connections tab.
       </p>
     </div>
     <div class="auth-aside">
